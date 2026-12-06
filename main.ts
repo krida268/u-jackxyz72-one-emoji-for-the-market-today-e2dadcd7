@@ -1,5 +1,6 @@
-import { mkdirSync as slideMk, writeFileSync as slideWr } from "node:fs";
-const destDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const slideGlyph = "🛝";
-slideMk(destDir, { recursive: true });
-slideWr(`${destDir}/entry.txt`, `${slideGlyph}\n`, "utf8");
+import { mkdirSync as ringMk, writeFileSync as ringWr } from "node:fs";
+import { join as ringJoin } from "node:path";
+const ringGlyph = "🛟";
+const ringOut = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+ringMk(ringOut, { recursive: true });
+ringWr(ringJoin(ringOut, "entry.txt"), ringGlyph + "\n", "utf8");
